@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Control de Gastos Pro</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7f6;
+      color: #333;
+      max-width: 500px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      font-size: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+    }
+
+    .resumen {
+      display: flex;
+      justify-content: space-between;
+      text-align: center;
+      background: #27ae60;
+      color: white;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    .resumen div {
+      flex: 1;
+    }
+
+    .resumen h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .resumen p {
+      margin: 5px 0 0 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #555;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 15px;
+      background-color: white;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #27ae60;
+    }
+
+    /* Animación de error */
+    .input-error {
+      border-color: #e74c3c !important;
+      background-color: #fdf2f2;
+      animation: shake 0.3s ease-in-out;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-8px); }
+      80% { transform: translateX(8px); }
+      100% { transform: translateX(0); }
+    }
+
+    button {
+      width: 100%;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #219150;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      background: #f8f9fa;
+      padding: 12px;
+      border-left: 4px solid #e74c3c;
+      margin-top: 8px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+    }
+
+    .info-gasto {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .categoria-tag {
+      font-size: 11px;
+      color: #7f8c8d;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .btn-borrar {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      margin-left: 10px;
+      width: auto;
+      margin-top: 0;
+    }
+
+    .btn-borrar:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💰 Mi Control de Gastos Pro</h1>
+
+  <!-- Tarjeta de Resumen Financiero -->
+  <div class="resumen">
+    <div>
+      <h3>Presupuesto</h3>
+      <p>$<span id="presupuesto">100.000</span></p>
+    </div>
+    <div>
+      <h3>Gastado</h3>
+      <p>$<span id="gastado">0</span></p>
+    </div>
+    <div>
+      <h3>Disponible</h3>
+      <p>$<span id="disponible">100.000</span></p>
+    </div>
+  </div>
+
+  <!-- Formulario de Registro con Categoría -->
+  <div class="card">
+    <h2 style="margin-top:0; font-size:18px;">Agregar Nuevo Gasto</h2>
+    <form>
+      <label for="nombre-gasto">¿En qué gastaste?:</label>
+      <input type="text" id="nombre-gasto" placeholder="Ej: Mango, Pasajes, Libro...">
+
+      <label for="categoria-gasto">Categoría:</label>
+      <select id="categoria-gasto">
+        <option value="Comida 🍕">Comida 🍕</option>
+        <option value="Transporte 🚌">Transporte 🚌</option>
+        <option value="Gimnasio/Salud 🏋️‍♀️">Gimnasio/Salud 🏋️‍♀️</option>
+        <option value="Educación 📚">Educación 📚</option>
+        <option value="Gustos/Varios 🛍️">Gustos/Varios 🛍️</option>
+      </select>
+
+      <label for="monto-gasto">¿Cuánto costó?:</label>
+      <input type="number" id="monto-gasto" placeholder="Ej: 5000">
+
+      <button type="button" id="btn-guardar">Registrar Gasto</button>
+    </form>
+  </div>
+
+  <!-- Lista de Historial -->
+  <div class="card">
+    <h2 style="margin-top:0; font-size:18px;">Historial de Gastos</h2>
+    <ul id="lista-gastos"></ul>
+  </div>
+
+  <!-- CEREBRO CON LOCALSTORAGE Y ELIMINACIÓN -->
+  <script>
+    let presupuestoInicial = 100000;
+    // Cargamos los gastos previos guardados en el navegador o iniciamos lista vacía
+    let listaGastos = JSON.parse(localStorage.getItem('mis_gastos_db')) || [];
+
+    function formatoMoneda(numero) {
+      return numero.toLocaleString('es-CO');
+    }
+
+    function reproducirSonidoError() {
+      try {
+        let audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let osc = audioCtx.createOscillator();
+        let gain = audioCtx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.2);
+      } catch (e) {}
+    }
+
+    function vibrarError() {
+      if ("vibrate" in navigator) {
+        navigator.vibrate([100, 50, 100]);
+      }
+    }
+
+    function marcarError(elementoInput) {
+      elementoInput.classList.remove('input-error');
+      void elementoInput.offsetWidth;
+      elementoInput.classList.add('input-error');
+      elementoInput.focus();
+
+      vibrarError();
+      reproducirSonidoError();
+    }
+
+    // FUNCIÓN CLAVE 1: Renderiza la pantalla a partir de la lista almacenada
+    function actualizarInterfaz() {
+      let contenedorLista = document.getElementById('lista-gastos');
+      contenedorLista.innerHTML = ""; // Limpiamos la lista visual
+
+      let totalGastado = 0;
+
+      // Recorremos el arreglo de gastos guardados
+      listaGastos.forEach((gasto, posicion) => {
+        totalGastado += gasto.monto;
+
+        let nuevoItem = document.createElement('li');
+        nuevoItem.innerHTML = `
+          <div class="info-gasto">
+            <strong>${gasto.nombre}</strong>
+            <span class="categoria-tag">${gasto.categoria}</span>
+          </div>
+          <div>
+            <strong>-$${formatoMoneda(gasto.monto)}</strong>
+            <button class="btn-borrar" onclick="eliminarGasto(${posicion})">🗑️</button>
+          </div>
+        `;
+        contenedorLista.appendChild(nuevoItem);
+      });
+
+      let disponible = presupuestoInicial - totalGastado;
+
+      // Actualizamos los tableros en pantalla
+      document.getElementById('presupuesto').innerText = formatoMoneda(presupuestoInicial);
+      document.getElementById('gastado').innerText = formatoMoneda(totalGastado);
+      document.getElementById('disponible').innerText = formatoMoneda(disponible);
+
+      // FUNCIÓN CLAVE 2: Guardar en la memoria local del navegador (LocalStorage)
+      localStorage.setItem('mis_gastos_db', JSON.stringify(listaGastos));
+    }
+
+    // FUNCIÓN PARA AGREGAR GASTO
+    function agregarGasto() {
+      let inputNombre = document.getElementById('nombre-gasto');
+      let selectCategoria = document.getElementById('categoria-gasto');
+      let inputMonto = document.getElementById('monto-gasto');
+
+      inputNombre.classList.remove('input-error');
+      inputMonto.classList.remove('input-error');
+
+      let nombre = inputNombre.value.trim();
+      let categoria = selectCategoria.value;
+      let valorTextoLimpio = inputMonto.value.replace(/\./g, '').replace(/,/g, '');
+      let monto = Number(valorTextoLimpio);
+
+      let contieneNumeros = /\d/.test(nombre);
+
+      if (nombre === "" || contieneNumeros) {
+        marcarError(inputNombre);
+        return;
+      }
+
+      if (isNaN(monto) || monto <= 0) {
+        marcarError(inputMonto);
+        return;
+      }
+
+      // Creamos el objeto del nuevo gasto y lo insertamos en la lista
+      let nuevoGasto = {
+        nombre: nombre,
+        categoria: categoria,
+        monto: monto
+      };
+
+      listaGastos.push(nuevoGasto);
+
+      // Renderizamos la pantalla y guardamos
+      actualizarInterfaz();
+
+      // Limpiamos formularios
+      inputNombre.value = "";
+      inputMonto.value = "";
+    }
+
+    // FUNCIÓN PARA ELIMINAR UN GASTO INDIVIDUAL
+    function eliminarGasto(posicion) {
+      listaGastos.splice(posicion, 1); // Remueve el elemento en esa posición
+      actualizarInterfaz(); // Vuelve a calcular todo y guarda en LocalStorage
+    }
+
+    document.getElementById('btn-guardar').addEventListener('click', agregarGasto);
+
+    // Cargar los datos automáticamente al abrir la página por primera vez
+    actualizarInterfaz();
+  </script>
+
+</body>
+</html>
