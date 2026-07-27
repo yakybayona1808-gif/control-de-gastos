@@ -9,7 +9,7 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background-color: #f4f7f6;
       color: #333;
-      max-width: 500px;
+      max-width: 550px;
       margin: 30px auto;
       padding: 20px;
     }
@@ -39,21 +39,17 @@
       margin-bottom: 20px;
     }
 
-    .resumen div {
-      flex: 1;
-    }
+    .resumen div { flex: 1; }
+    .resumen h3 { margin: 0; font-size: 13px; font-weight: 400; opacity: 0.9; }
+    .resumen p { margin: 5px 0 0 0; font-size: 17px; font-weight: bold; }
 
-    .resumen h3 {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 400;
-      opacity: 0.9;
-    }
-
-    .resumen p {
-      margin: 5px 0 0 0;
-      font-size: 18px;
-      font-weight: bold;
+    .btn-edit-presupuesto {
+      background: transparent;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 0 4px;
     }
 
     label {
@@ -81,7 +77,6 @@
       border-color: #27ae60;
     }
 
-    /* Animación de error */
     .input-error {
       border-color: #e74c3c !important;
       background-color: #fdf2f2;
@@ -97,7 +92,7 @@
       100% { transform: translateX(0); }
     }
 
-    button {
+    button.btn-principal {
       width: 100%;
       background-color: #27ae60;
       color: white;
@@ -111,55 +106,64 @@
       transition: background 0.3s;
     }
 
-    button:hover {
-      background-color: #219150;
+    button.btn-principal:hover { background-color: #219150; }
+
+    /* ESTILOS DE LAS CASILLAS DE CATEGORÍA */
+    .seccion-categoria {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 15px;
+      background-color: #fafafa;
     }
 
-    ul {
-      list-style-type: none;
-      padding: 0;
-      margin: 0;
+    .cabecera-cat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #27ae60;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
     }
+
+    .cabecera-cat h3 {
+      margin: 0;
+      font-size: 15px;
+      color: #2c3e50;
+    }
+
+    .total-cat {
+      font-size: 13px;
+      font-weight: bold;
+      color: #e74c3c;
+      background: #fde8e8;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    ul { list-style-type: none; padding: 0; margin: 0; }
 
     li {
-      background: #f8f9fa;
-      padding: 12px;
-      border-left: 4px solid #e74c3c;
-      margin-top: 8px;
+      background: #ffffff;
+      padding: 8px 10px;
+      border: 1px solid #edf2f7;
+      margin-top: 6px;
       border-radius: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 15px;
-    }
-
-    .info-gasto {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .categoria-tag {
-      font-size: 11px;
-      color: #7f8c8d;
-      font-weight: 600;
-      text-transform: uppercase;
+      font-size: 14px;
     }
 
     .btn-borrar {
       background: #e74c3c;
       color: white;
       border: none;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
       cursor: pointer;
-      margin-left: 10px;
-      width: auto;
-      margin-top: 0;
-    }
-
-    .btn-borrar:hover {
-      background: #c0392b;
+      margin-left: 8px;
     }
   </style>
 </head>
@@ -167,10 +171,10 @@
 
   <h1>💰 Mi Control de Gastos Pro</h1>
 
-  <!-- Tarjeta de Resumen Financiero -->
+  <!-- Tarjeta de Resumen -->
   <div class="resumen">
     <div>
-      <h3>Presupuesto</h3>
+      <h3>Presupuesto <button class="btn-edit-presupuesto" onclick="cambiarPresupuesto()" title="Cambiar">✏️</button></h3>
       <p>$<span id="presupuesto">100.000</span></p>
     </div>
     <div>
@@ -183,39 +187,42 @@
     </div>
   </div>
 
-  <!-- Formulario de Registro con Categoría -->
+  <!-- Formulario -->
   <div class="card">
     <h2 style="margin-top:0; font-size:18px;">Agregar Nuevo Gasto</h2>
     <form>
       <label for="nombre-gasto">¿En qué gastaste?:</label>
-      <input type="text" id="nombre-gasto" placeholder="Ej: Mango, Pasajes, Libro...">
+      <input type="text" id="nombre-gasto" placeholder="Ej: Pasajes, Frutas, Comida perros...">
 
-      <label for="categoria-gasto">Categoría:</label>
+      <label for="categoria-gasto">Categoría específica:</label>
       <select id="categoria-gasto">
-        <option value="Comida 🍕">Comida 🍕</option>
-        <option value="Transporte 🚌">Transporte 🚌</option>
-        <option value="Gimnasio/Salud 🏋️‍♀️">Gimnasio/Salud 🏋️‍♀️</option>
-        <option value="Educación 📚">Educación 📚</option>
-        <option value="Gustos/Varios 🛍️">Gustos/Varios 🛍️</option>
+        <option value="Comida y Alimentación 🍕">Comida y Alimentación 🍕</option>
+        <option value="Transporte y Pasajes 🚌">Transporte y Pasajes 🚌</option>
+        <option value="Gimnasio y Ejercicio 🏋️‍♀️">Gimnasio y Ejercicio 🏋️‍♀️</option>
+        <option value="Estudios y Libros 📚">Estudios y Libros 📚</option>
+        <option value="Mascotas 🐾">Mascotas 🐾</option>
+        <option value="Cuidado Personal 💇‍♀️">Cuidado Personal 💇‍♀️</option>
+        <option value="Tecnología / Herramientas 💻">Tecnología / Herramientas 💻</option>
+        <option value="Gustos y Salidas 🛍️">Gustos y Salidas 🛍️</option>
       </select>
 
       <label for="monto-gasto">¿Cuánto costó?:</label>
       <input type="number" id="monto-gasto" placeholder="Ej: 5000">
 
-      <button type="button" id="btn-guardar">Registrar Gasto</button>
+      <button type="button" class="btn-principal" id="btn-guardar">Registrar Gasto</button>
     </form>
   </div>
 
-  <!-- Lista de Historial -->
+  <!-- Casillas por Categorías -->
   <div class="card">
-    <h2 style="margin-top:0; font-size:18px;">Historial de Gastos</h2>
-    <ul id="lista-gastos"></ul>
+    <h2 style="margin-top:0; font-size:18px;">Gastos por Categoría</h2>
+    <div id="contenedor-categorias">
+      <!-- Las casillas separadas se generan automáticamente aquí -->
+    </div>
   </div>
 
-  <!-- CEREBRO CON LOCALSTORAGE Y ELIMINACIÓN -->
   <script>
-    let presupuestoInicial = 100000;
-    // Cargamos los gastos previos guardados en el navegador o iniciamos lista vacía
+    let presupuestoInicial = Number(localStorage.getItem('presupuesto_user')) || 100000;
     let listaGastos = JSON.parse(localStorage.getItem('mis_gastos_db')) || [];
 
     function formatoMoneda(numero) {
@@ -227,23 +234,18 @@
         let audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         let osc = audioCtx.createOscillator();
         let gain = audioCtx.createGain();
-
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(150, audioCtx.currentTime);
         gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-
         osc.start();
         osc.stop(audioCtx.currentTime + 0.2);
       } catch (e) {}
     }
 
     function vibrarError() {
-      if ("vibrate" in navigator) {
-        navigator.vibrate([100, 50, 100]);
-      }
+      if ("vibrate" in navigator) navigator.vibrate([100, 50, 100]);
     }
 
     function marcarError(elementoInput) {
@@ -251,48 +253,85 @@
       void elementoInput.offsetWidth;
       elementoInput.classList.add('input-error');
       elementoInput.focus();
-
       vibrarError();
       reproducirSonidoError();
     }
 
-    // FUNCIÓN CLAVE 1: Renderiza la pantalla a partir de la lista almacenada
+    function cambiarPresupuesto() {
+      let nuevoMonto = prompt("Ingresa tu presupuesto total para este período:", presupuestoInicial);
+      if (nuevoMonto !== null && nuevoMonto.trim() !== "") {
+        let montoLimpio = Number(nuevoMonto.replace(/\./g, '').replace(/,/g, ''));
+        if (!isNaN(montoLimpio) && montoLimpio > 0) {
+          presupuestoInicial = montoLimpio;
+          localStorage.setItem('presupuesto_user', presupuestoInicial);
+          actualizarInterfaz();
+        } else {
+          alert("Por favor ingresa un monto válido.");
+        }
+      }
+    }
+
     function actualizarInterfaz() {
-      let contenedorLista = document.getElementById('lista-gastos');
-      contenedorLista.innerHTML = ""; // Limpiamos la lista visual
+      let contenedorCat = document.getElementById('contenedor-categorias');
+      contenedorCat.innerHTML = "";
 
-      let totalGastado = 0;
+      let totalGastadoGeneral = 0;
 
-      // Recorremos el arreglo de gastos guardados
-      listaGastos.forEach((gasto, posicion) => {
-        totalGastado += gasto.monto;
+      // Agrupar los gastos según su categoría
+      let gastosPorCategoria = {};
 
-        let nuevoItem = document.createElement('li');
-        nuevoItem.innerHTML = `
-          <div class="info-gasto">
-            <strong>${gasto.nombre}</strong>
-            <span class="categoria-tag">${gasto.categoria}</span>
-          </div>
-          <div>
-            <strong>-$${formatoMoneda(gasto.monto)}</strong>
-            <button class="btn-borrar" onclick="eliminarGasto(${posicion})">🗑️</button>
-          </div>
-        `;
-        contenedorLista.appendChild(nuevoItem);
+      listaGastos.forEach((gasto, posicionOriginal) => {
+        totalGastadoGeneral += gasto.monto;
+        if (!gastosPorCategoria[gasto.categoria]) {
+          gastosPorCategoria[gasto.categoria] = [];
+        }
+        // Guardamos también el índice original para poder borrarlo correctamente
+        gastosPorCategoria[gasto.categoria].push({ ...gasto, id: posicionOriginal });
       });
 
-      let disponible = presupuestoInicial - totalGastado;
+      // Si no hay nada registrado aún
+      if (listaGastos.length === 0) {
+        contenedorCat.innerHTML = "<p style='color:#7f8c8d; text-align:center; font-size:14px;'>Aún no has registrado gastos.</p>";
+      } else {
+        // Crear una casilla visual para cada categoría que tenga datos
+        for (let categoria in gastosPorCategoria) {
+          let items = gastosPorCategoria[categoria];
+          let totalCategoria = items.reduce((suma, item) => suma + item.monto, 0);
 
-      // Actualizamos los tableros en pantalla
+          let bloque = document.createElement('div');
+          bloque.className = 'seccion-categoria';
+
+          let htmlItems = items.map(item => `
+            <li>
+              <span>${item.nombre}</span>
+              <div>
+                <strong>-$${formatoMoneda(item.monto)}</strong>
+                <button class="btn-borrar" onclick="eliminarGasto(${item.id})">🗑️</button>
+              </div>
+            </li>
+          `).join('');
+
+          bloque.innerHTML = `
+            <div class="cabecera-cat">
+              <h3>${categoria}</h3>
+              <span class="total-cat">Total: -$${formatoMoneda(totalCategoria)}</span>
+            </div>
+            <ul>${htmlItems}</ul>
+          `;
+
+          contenedorCat.appendChild(bloque);
+        }
+      }
+
+      let disponible = presupuestoInicial - totalGastadoGeneral;
+
       document.getElementById('presupuesto').innerText = formatoMoneda(presupuestoInicial);
-      document.getElementById('gastado').innerText = formatoMoneda(totalGastado);
+      document.getElementById('gastado').innerText = formatoMoneda(totalGastadoGeneral);
       document.getElementById('disponible').innerText = formatoMoneda(disponible);
 
-      // FUNCIÓN CLAVE 2: Guardar en la memoria local del navegador (LocalStorage)
       localStorage.setItem('mis_gastos_db', JSON.stringify(listaGastos));
     }
 
-    // FUNCIÓN PARA AGREGAR GASTO
     function agregarGasto() {
       let inputNombre = document.getElementById('nombre-gasto');
       let selectCategoria = document.getElementById('categoria-gasto');
@@ -318,32 +357,19 @@
         return;
       }
 
-      // Creamos el objeto del nuevo gasto y lo insertamos en la lista
-      let nuevoGasto = {
-        nombre: nombre,
-        categoria: categoria,
-        monto: monto
-      };
-
-      listaGastos.push(nuevoGasto);
-
-      // Renderizamos la pantalla y guardamos
+      listaGastos.push({ nombre: nombre, categoria: categoria, monto: monto });
       actualizarInterfaz();
 
-      // Limpiamos formularios
       inputNombre.value = "";
       inputMonto.value = "";
     }
 
-    // FUNCIÓN PARA ELIMINAR UN GASTO INDIVIDUAL
     function eliminarGasto(posicion) {
-      listaGastos.splice(posicion, 1); // Remueve el elemento en esa posición
-      actualizarInterfaz(); // Vuelve a calcular todo y guarda en LocalStorage
+      listaGastos.splice(posicion, 1);
+      actualizarInterfaz();
     }
 
     document.getElementById('btn-guardar').addEventListener('click', agregarGasto);
-
-    // Cargar los datos automáticamente al abrir la página por primera vez
     actualizarInterfaz();
   </script>
 
